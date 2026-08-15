@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sarauniya 🌚💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(157,78,221,.14),
+            transparent 45%
+        ),
+        #08050a;
+
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.glow{
+    position:fixed;
+
+    width:230px;
+    height:230px;
+
+    border-radius:50%;
+
+    background:rgba(157,78,221,.08);
+
+    filter:blur(70px);
+
+    pointer-events:none;
+
+    animation:float 6s ease-in-out infinite;
+}
+
+.glow1{
+    top:-80px;
+    left:-70px;
+}
+
+.glow2{
+    bottom:-100px;
+    right:-70px;
+
+    animation-delay:3s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.screen{
+    width:100%;
+    max-width:420px;
+
+    text-align:center;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    margin-bottom:18px;
+}
+
+.tiny{
+    color:#96879c;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    margin-bottom:10px;
+}
+
+h1{
+    font-size:clamp(27px,8vw,42px);
+
+    text-shadow:
+        0 0 12px rgba(211,164,244,.8),
+        0 0 35px rgba(138,43,226,.35);
+}
+
+.subtitle{
+    margin:9px auto 0;
+
+    max-width:320px;
+
+    color:#a69ba9;
+
+    font-size:13px;
+
+    line-height:1.55;
+}
+
+
+/* =========================
+   NOTES AREA
+========================= */
+
+.notes-area{
+
+    position:relative;
+
+    width:100%;
+
+    height:390px;
+
+    margin-top:5px;
+}
+
+
+/* =========================
+   NOTE CARD
+========================= */
+
+.note{
+
+    position:absolute;
+
+    width:145px;
+    height:105px;
+
+    perspective:900px;
+
+    cursor:pointer;
+
+}
+
+
+/*
+   Positions are deliberately kept
+   INSIDE the screen.
+*/
+
+.note:nth-child(1){
+    left:2%;
+    top:3%;
+}
+
+.note:nth-child(2){
+    right:2%;
+    top:3%;
+}
+
+.note:nth-child(3){
+    left:2%;
+    bottom:4%;
+}
+
+.note:nth-child(4){
+    right:2%;
+    bottom:4%;
+}
+
+.note:nth-child(5){
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+}
+
+
+/* =========================
+   CARD INNER
+========================= */
+
+.note-inner{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    transition:
+        transform .75s cubic-bezier(.2,.7,.2,1);
+
+    transform-style:preserve-3d;
+}
+
+
+.note.open .note-inner{
+
+    transform:
+        rotateY(180deg);
+
+}
+
+
+/* =========================
+   FRONT
+========================= */
+
+.front,
+.back{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    border-radius:14px;
+
+    backface-visibility:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:15px;
+
+}
+
+
+/* Front */
+
+.front{
+
+    background:
+        linear-gradient(
+            145deg,
+            #432050,
+            #211027
+        );
+
+    border:1px solid rgba(216,168,240,.22);
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.35);
+
+    color:#d8c2df;
+
+    flex-direction:column;
+}
+
+.front .icon{
+
+    font-size:23px;
+
+    margin-bottom:8px;
+}
+
+.front span{
+
+    font-size:10px;
+
+    letter-spacing:1.5px;
+
+    color:#a997ae;
+}
+
+
+/* Back */
+
+.back{
+
+    transform:rotateY(180deg);
+
+    background:
+        linear-gradient(
+            145deg,
+            #24122e,
+            #110a17
+        );
+
+    border:1px solid rgba(214,160,240,.3);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.5),
+        0 0 25px rgba(138,43,226,.12);
+
+    color:#eee4f0;
+
+    font-family:Georgia,serif;
+
+    font-size:13px;
+
+    line-height:1.45;
+
+}
+
+
+/* =========================
+   CENTER NOTE
+========================= */
+
+.note:nth-child(5) .front{
+
+    background:
+        radial-gradient(
+            circle,
+            #70418a,
+            #24122e 75%
+        );
+
+    box-shadow:
+        0 0 35px rgba(177,105,224,.25);
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+.hint{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-2px;
+
+    transform:translateX(-50%);
+
+    width:100%;
+
+    color:#756879;
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final{
+
+    display:none;
+
+    animation:appear 1s ease;
+
+}
+
+.final.show{
+
+    display:block;
+
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.final h2{
+
+    font-size:
+        clamp(29px,8vw,45px);
+
+    margin-bottom:22px;
+
+    text-shadow:
+        0 0 15px #d19af4,
+        0 0 35px rgba(138,43,226,.45);
+
+}
+
+.final-text{
+
+    color:#ebe2ed;
+
+    font-family:Georgia,serif;
+
+    font-size:17px;
+
+    line-height:1.85;
+
+}
+
+.special{
+
+    display:block;
+
+    margin:20px 0;
+
+    color:#d2a0f1;
+
+    font-size:21px;
+
+}
+
+.signature{
+
+    margin-top:25px;
+
+    color:#c99be8;
+
+    font-size:18px;
+
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle{
+
+    position:fixed;
+
+    z-index:100;
+
+    pointer-events:none;
+
+    animation:
+        rise 3s ease-out forwards;
+
+}
+
+@keyframes rise{
+
+    0%{
+        opacity:0;
+
+        transform:
+            translateY(0)
+            scale(.3);
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+
+        transform:
+            translateY(-250px)
+            scale(1.2)
+            rotate(30deg);
+    }
+
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media(max-width:370px){
+
+    .notes-area{
+        height:350px;
+    }
+
+    .note{
+        width:132px;
+        height:98px;
+    }
+
+    .back{
+        font-size:12px;
+    }
+
+}
+
+@media(max-height:650px){
+
+    .header{
+        margin-bottom:5px;
+    }
+
+    .notes-area{
+        height:320px;
+    }
+
+    .note{
+        height:88px;
+    }
+
+    .back{
+        font-size:11px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+
+<div class="page">
+
+<div class="screen">
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div id="main">
+
+
+<div class="header">
+
+    <div class="tiny">
+        A LITTLE SOMETHING FOR YOU
+    </div>
+
+    <h1>
+        Sarauniya 🌚💜
+    </h1>
+
+    <div class="subtitle">
+
+        I don't think you realize
+        how many little things
+        about you I notice.
+
+    </div>
+
+</div>
+
+
+<div class="notes-area">
+
+
+<!-- NOTE 1 -->
+
+<div class="note" onclick="openNote(this)">
+
+    <div class="note-inner">
+
+        <div class="front">
+
+            <div class="icon">
+                💌
+            </div>
+
+            <span>
+                LITTLE THING #1
+            </span>
+
+        </div>
+
+        <div class="back">
+
+            The way your mood can
+            somehow change my whole mood. 💜
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTE 2 -->
+
+<div class="note" onclick="openNote(this)">
+
+    <div class="note-inner">
+
+        <div class="front">
+
+            <div class="icon">
+                📚
+            </div>
+
+            <span>
+                LITTLE THING #2
+            </span>
+
+        </div>
+
+        <div class="back">
+
+            The way you care about
+            whether I'm actually studying. 😭💜
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTE 3 -->
+
+<div class="note" onclick="openNote(this)">
+
+    <div class="note-inner">
+
+        <div class="front">
+
+            <div class="icon">
+                🌷
+            </div>
+
+            <span>
+                LITTLE THING #3
+            </span>
+
+        </div>
+
+        <div class="back">
+
+            You can make an ordinary
+            day feel strangely special.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTE 4 -->
+
+<div class="note" onclick="openNote(this)">
+
+    <div class="note-inner">
+
+        <div class="front">
+
+            <div class="icon">
+                😊
+            </div>
+
+            <span>
+                LITTLE THING #4
+            </span>
+
+        </div>
+
+        <div class="back">
+
+            That smile of yours...
+
+            <br><br>
+
+            Yeah.
+            I'm still not over it. 😭💜
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTE 5 -->
+
+<div class="note" onclick="openNote(this)">
+
+    <div class="note-inner">
+
+        <div class="front">
+
+            <div class="icon">
+                👑
+            </div>
+
+            <span>
+                LITTLE THING #5
+            </span>
+
+        </div>
+
+        <div class="back">
+
+            Somehow, you became someone
+            I look forward to seeing
+            every single day.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="hint">
+
+    Tap each little note 💌
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<div
+    class="final"
+    id="final"
+>
+
+    <div class="tiny">
+        YOU FOUND THEM ALL
+    </div>
+
+    <h2>
+        And there's more. 💜
+    </h2>
+
+    <div class="final-text">
+
+        I could keep listing
+        little things...
+
+        <span class="special">
+
+            But I think I'll just keep
+            discovering new reasons
+            to love you.
+
+        </span>
+
+        Because sometimes it's not
+        the big things that make
+        someone special.
+
+        <br><br>
+
+        It's the tiny things they do
+        without even realizing
+        someone noticed.
+
+    </div>
+
+    <div class="signature">
+
+        Today's reminder:
+
+        <br>
+
+        You're appreciated,
+        Sarauniya. 🌚👑💜
+
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+let opened = 0;
+
+const total = 5;
+
+
+/* =========================
+   OPEN NOTE
+========================= */
+
+function openNote(note){
+
+    /*
+       Don't count the same note twice.
+    */
+
+    if(note.classList.contains("open")){
+        return;
+    }
+
+
+    note.classList.add("open");
+
+    opened++;
+
+
+    /*
+       After all five notes have been
+       opened, reveal the final message.
+    */
+
+    if(opened === total){
+
+        setTimeout(()=>{
+
+            document
+                .getElementById("main")
+                .style.display="none";
+
+            document
+                .getElementById("final")
+                .classList.add("show");
+
+            createParticles();
+
+        },1400);
+
+    }
+
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+function createParticles(){
+
+    const symbols=[
+        "💜",
+        "💐",
+        "✨",
+        "👑",
+        "🌷",
+        "💜"
+    ];
+
+
+    for(let i=0;i<30;i++){
+
+        setTimeout(()=>{
+
+            const p=
+                document.createElement("div");
+
+            p.className="particle";
+
+            p.textContent=
+                symbols[
+                    Math.floor(
+                        Math.random()*symbols.length
+                    )
+                ];
+
+
+            p.style.left=
+                (5+Math.random()*90)+"%";
+
+            p.style.top=
+                (55+Math.random()*30)+"%";
+
+            p.style.fontSize=
+                (12+Math.random()*18)+"px";
+
+
+            document.body
+                .appendChild(p);
+
+
+            setTimeout(()=>{
+
+                p.remove();
+
+            },3000);
+
+        },i*55);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
